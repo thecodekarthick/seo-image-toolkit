@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — SEO Image Toolkit</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:0 auto;padding:40px 20px;line-height:1.6;color:#222}
+h1,h2{color:#111} h1{margin-bottom:10px}
+.updated{color:#666;margin-bottom:30px}
+table{border-collapse:collapse;width:100%;margin:20px 0}
+th,td{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:top}
+th{background:#f5f5f5}
+code{background:#f3f3f3;padding:2px 5px;border-radius:3px}
+</style>
+</head>
+<body>
+<h1>Privacy Policy — SEO Image Toolkit</h1>
+<p><strong>Last updated:</strong> August 2026</p>
+<p><strong>Applies to:</strong> SEO Image Toolkit (Chrome Extension), version 1.7.0 and later.</p>
+<h2>Summary</h2>
+<p>SEO Image Toolkit does not operate any servers, does not collect</p>
+<p>analytics, and does not sell, share, or transmit your data to any third</p>
+<p>party. All image processing and the SEO audit engine run entirely locally</p>
+<p>in your browser. **This extension does not call any third-party API or</p>
+<p>external service of any kind.** The only network request it ever makes is</p>
+<p>fetching the raw bytes of an image you&#x27;re actively working with — always</p>
+<p>from the same site already hosting that image, never from a fixed</p>
+<p>third-party endpoint. Nothing is sent to the developer of this extension</p>
+<p>or to any server operated by the developer, because no such server</p>
+<p>exists, and nothing is sent to any AI service, analytics provider, or</p>
+<p>other third party, because none is contacted.</p>
+<p>This was independently verified by inspecting the extension&#x27;s source code</p>
+<p>for every network-request API (<code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>,</p>
+<p><code>sendBeacon</code>, remote <code>&lt;script&gt;</code>/<code>&lt;link&gt;</code>/<code>@import</code> references): exactly</p>
+<p>one <code>fetch()</code> call exists in the entire codebase</p>
+<p>(<code>js/image-utils.js</code>&#x27;s <code>fetchImageAsBlob()</code>), and it is only ever called</p>
+<p>with the URL of an image already present on the page you&#x27;re viewing.</p>
+<h2>What data this extension accesses</h2>
+<table><thead><tr><th>Data</th><th>Why</th><th>Where it goes</th></tr></thead><tbody>
+<tr><td>Images on the page you&#x27;re viewing (URLs, alt text, dimensions, filenames)</td><td>To power the SEO audit and bulk tools</td><td>Stays in your browser at all times.</td></tr>
+<tr><td>Image pixel data (for the image(s) you choose to process)</td><td>Offline conversion, resize, compression, cropping, rotation</td><td>Processed entirely on your device via the Canvas API. Never uploaded anywhere.</td></tr>
+<tr><td>Your settings (theme, hover-icon preference)</td><td>To remember your preferences</td><td>Stored only in <code>chrome.storage.sync</code>.</td></tr>
+<tr><td>The active tab&#x27;s URL and title (when you run an SEO audit or export a report)</td><td>To label the audit report with the page it came from</td><td>Stays in your browser and in the report file you export yourself. Never transmitted anywhere.</td></tr>
+</tbody></table>
+<h2>What this extension does NOT do</h2>
+<ul><li>It does not run any analytics, telemetry, or tracking of any kind.</li><li>It does not use cookies.</li><li>It does not sell or share data with advertisers or data brokers.</li><li>It does not send your browsing history, page content, or images</li></ul>
+<p>  anywhere — there is no backend server, and no third-party API of any</p>
+<p>  kind is contacted by this extension.</p>
+<ul><li>It does not require an account, sign-up, or API key of any kind.</li><li>It does not inject ads or affiliate links into any page.</li><li>It does not modify page content except when you explicitly ask it to.</li></ul>
+<h2>Third-party services</h2>
+<p><strong>None.</strong> This extension does not integrate with, call, or send any data</p>
+<p>to any third-party API or service. It has no external dependencies and</p>
+<p>makes no network requests beyond fetching the bytes of images you choose</p>
+<p>to process, directly from the site that hosts them.</p>
+<h2>Data storage and retention</h2>
+<p>The only data this extension stores is your theme preference and</p>
+<p>hover-icon toggle, which live in <code>chrome.storage.sync</code>:</p>
+<ul><li>Stored locally in your browser and synced across your own devices via</li></ul>
+<p>  your Google account, using Google&#x27;s standard Chrome Sync infrastructure.</p>
+<ul><li>Never accessible to the developer of this extension.</li><li>Removable at any time by uninstalling the extension, which clears all</li></ul>
+<p>  extension storage.</p>
+<p>Processed images and exported reports (CSV, Excel, HTML, ZIP) are saved</p>
+<p>to your computer via Chrome&#x27;s normal Downloads mechanism — the extension</p>
+<p>does not retain copies of anything you export.</p>
+<h2>Permissions explained</h2>
+<table><thead><tr><th>Permission</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>contextMenus</code></td><td>Adds the right-click &quot;SEO Image Toolkit&quot; menu on images.</td></tr>
+<tr><td><code>downloads</code></td><td>Saves processed images and exported reports to your computer.</td></tr>
+<tr><td><code>storage</code></td><td>Saves your theme and hover-icon preferences via <code>chrome.storage.sync</code> (see above).</td></tr>
+<tr><td><code>activeTab</code> / <code>scripting</code></td><td>Lets the extension read images on the page you&#x27;re currently viewing, only when you actively use the extension.</td></tr>
+<tr><td><code>sidePanel</code></td><td>Powers the main toolkit interface.</td></tr>
+<tr><td><code>clipboardWrite</code></td><td>Powers the &quot;Copy&quot; buttons throughout the toolkit.</td></tr>
+<tr><td><code>host_permissions: &lt;all_urls&gt;</code></td><td>Needed to fetch image bytes for offline processing on any site you visit. The extension does not read or transmit page content beyond images and the settings described in this policy.</td></tr>
+</tbody></table>
+<h2>Children&#x27;s privacy</h2>
+<p>This extension is a general-purpose productivity tool for SEO</p>
+<p>professionals, marketers, and web developers, and is not directed at</p>
+<p>children. It does not knowingly collect data from children.</p>
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the &quot;Last updated&quot; date above will change and the</p>
+<p>updated policy will ship with the corresponding extension version. Material</p>
+<p>changes will also be noted in <code>CHANGELOG.md</code>.</p>
+<p><strong>Note on prior versions:</strong> versions 1.2.0 through 1.6.0 of this extension</p>
+<p>included an optional AI feature that, only if a user configured their own</p>
+<p>Google Gemini API key, sent the specific image being processed to</p>
+<p>Google&#x27;s Gemini API. That feature was removed entirely in version 1.7.0</p>
+<p>(see <code>CHANGELOG.md</code>). This policy describes the current, AI-free version</p>
+<p>of the extension; it no longer contacts any third-party service under any</p>
+<p>configuration.</p>
+<h2>Contact</h2>
+<p>For privacy questions, see the Support section of <code>STORE_LISTING.md</code> in this</p>
+<p>repository, or the support channel listed on the extension&#x27;s Chrome Web</p>
+<p>Store listing page.</p>
+</body></html>
